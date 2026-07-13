@@ -1,0 +1,128 @@
+const page = String.raw`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#087a50">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg">
+  <title>Pocket Balance — Money Tracker</title>
+  <style>
+    :root{--ink:#15231e;--muted:#66736d;--green:#087a50;--mint:#e5f6ed;--blue:#3767b1;--bluebg:#edf3ff;--amber:#a5620c;--amberbg:#fff5df;--red:#d94e43;--redbg:#fff0ed;--line:#dfe8e2;--paper:#fbfaf6}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:220px 1fr}.side{padding:30px 20px;border-right:1px solid var(--line);background:#fffdf9;position:sticky;top:0;height:100vh}.brand{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px}.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--green);color:white;font-size:12px}.side nav{margin-top:45px;display:grid;gap:8px}.side a{padding:13px;border-radius:12px;text-decoration:none;color:#53605a;font-weight:650}.side a:first-child{background:var(--mint);color:var(--green)}main{padding:34px clamp(18px,3vw,45px) 60px;max-width:1450px;width:100%;margin:auto}header{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.eyebrow{margin:0 0 5px;color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:800}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(28px,3vw,40px);letter-spacing:-1.5px;margin-bottom:0;line-height:1.05}h2{font-size:21px;margin-bottom:0}.date{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.card{border:1px solid var(--line);border-radius:22px;background:white;box-shadow:0 12px 35px #1f362b0d}.balance{padding:28px;background:linear-gradient(135deg,#effaf4,#e2f3ed);min-height:375px;display:flex;flex-direction:column;justify-content:space-between}.accountBalances{display:grid;grid-template-columns:1fr 1fr;gap:16px}.accountBalance{padding:18px;border:1px solid #c8e4d7;border-radius:17px;background:#ffffff8c}.accountBalance.creditCard{border-color:#cfdcf1;background:#f5f8ffb5}.available{color:#39745e;font-size:12px;font-weight:700;margin-bottom:9px}.creditCard .available{color:var(--blue)}.amount{display:block;font-size:clamp(27px,3vw,42px);font-weight:800;letter-spacing:-1.7px;line-height:1.05}.amount.neg{color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #c7e3d4;padding-top:22px}.stats div{padding:0 13px;border-right:1px solid #c7e3d4}.stats div:first-child{padding-left:0}.stats div:last-child{border:0}.stats span{font-size:10px;color:#587066;display:block;margin-bottom:7px}.stats b{font-size:13px}.green{color:var(--green)!important}.blue{color:var(--blue)!important}.red{color:var(--red)!important}.amber{color:var(--amber)!important}.form{padding:24px}.formhead{display:flex;justify-content:space-between;margin-bottom:14px}.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:1px solid var(--line);border-radius:11px;padding:4px;margin-bottom:12px}.seg button{border:0;background:transparent;padding:9px;border-radius:8px;color:var(--muted);font-weight:700}.seg.flow button.on.expense{background:var(--redbg);color:var(--red)}.seg.flow button.on.cashin{background:var(--amberbg);color:var(--amber)}.seg.account button.on.debit{background:var(--mint);color:var(--green)}.seg.account button.on.credit{background:var(--bluebg);color:var(--blue)}label{font-size:12px;font-weight:700;color:#47534e;display:grid;gap:6px}input,select{width:100%;border:1px solid #d8e1dc;background:#fdfefc;padding:11px 12px;border-radius:10px;outline:0;min-height:43px;color:var(--ink)}input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #0a93611f}.row{display:grid;grid-template-columns:.8fr 1.2fr;gap:11px;margin-top:12px}.add{width:100%;margin-top:15px;border:0;border-radius:11px;padding:13px 15px;background:var(--green);color:white;font-weight:750}.ledger{margin-top:18px;overflow:hidden}.ledgerhead{padding:22px 24px 15px;display:flex;justify-content:space-between;align-items:end}.search{max-width:230px}.opening{display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:end;gap:12px;padding:15px 24px;background:#fafcf9;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.opening p{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.45}table{border-collapse:collapse;width:100%;min-width:900px}th,td{text-align:left;padding:13px 16px}th{font-size:10px;color:#7b8681;text-transform:uppercase;letter-spacing:.07em;background:#fafbf9}td{font-size:13px;border-top:1px solid var(--line)}.pill{display:inline-block;font-size:10px;font-weight:750;border-radius:99px;padding:5px 8px}.pill.credit{background:var(--bluebg);color:var(--blue)}.pill.debit{background:var(--mint);color:var(--green)}.pill.expense{background:var(--redbg);color:var(--red)}.pill.cashin{background:var(--amberbg);color:var(--amber)}.del{border:0;background:transparent;color:#9aa49f;font-size:20px}.empty{text-align:center;padding:45px 20px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:6px}.tablewrap{overflow:auto}.modeNote{margin:10px 0 0;font-size:11px;color:var(--muted);text-align:center}.recurring{margin-top:18px;padding:24px}.recurringLayout{display:grid;grid-template-columns:minmax(280px,.8fr) 1.2fr;gap:24px;margin-top:20px}.ruleForm{padding:18px;background:#fafcf9;border:1px solid var(--line);border-radius:16px}.ruleForm .row{grid-template-columns:1fr 1fr}.ruleForm .add{margin-top:14px}.helper{font-size:11px;line-height:1.5;color:var(--muted);margin:12px 0 0}.ruleList{display:grid;align-content:start;gap:9px}.ruleItem{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:13px 14px}.ruleItem h3{font-size:14px;margin:0 0 4px}.ruleMeta{font-size:11px;color:var(--muted)}.ruleAmount{text-align:right;font-size:13px;font-weight:800}.ruleEmpty{display:grid;place-items:center;min-height:150px;border:1px dashed #ccd8d1;border-radius:16px;color:var(--muted);font-size:12px;text-align:center;padding:20px}.footerActions{display:flex;justify-content:flex-end;gap:10px;padding-top:22px}.secondary,.dangerBtn{border:1px solid var(--line);background:white;border-radius:11px;padding:11px 15px;font-weight:750}.secondary{color:var(--green)}.dangerBtn{color:var(--red);border-color:#f1d4d0;background:#fffafa}.toast{position:fixed;right:22px;bottom:22px;z-index:10;background:var(--ink);color:white;border-radius:12px;padding:12px 16px;font-size:12px;box-shadow:0 12px 35px #0003;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}
+    @media(max-width:1050px){.stats{grid-template-columns:1fr 1fr;gap:13px}.stats div,.stats div:first-child{padding:0;border:0}.recurringLayout{grid-template-columns:1fr}}
+    @media(max-width:850px){.shell{display:block}.side{position:static;height:auto;padding:14px 16px;border-right:0;border-bottom:1px solid var(--line)}.side nav{display:none}main{padding:22px 15px 70px}.date{display:none}.grid{grid-template-columns:1fr}.balance{min-height:315px}.opening{grid-template-columns:1fr 1fr}.opening p{grid-column:1/-1;margin:0}.ledger{border-radius:18px}.recurring{padding:19px}}
+    @media(max-width:540px){h1{font-size:29px}.balance{padding:18px;min-height:345px}.accountBalances{grid-template-columns:1fr}.accountBalance{padding:15px}.amount{font-size:32px}.stats{grid-template-columns:1fr 1fr;gap:12px}.stats div,.stats div:first-child{border:0;padding:0}.form{padding:18px}.row,.opening,.ruleForm .row{grid-template-columns:1fr}.opening p{grid-column:auto}.ledgerhead{display:grid;gap:12px;padding:18px 15px}.search{max-width:none}.opening{padding:13px 15px}.tablewrap{overflow:visible}table,thead,tbody,tr,td{display:block}table{min-width:0}thead{display:none}tr{position:relative;padding:14px 48px 14px 15px;border-top:1px solid var(--line)}td{border:0;padding:2px 0;font-size:12px}td:first-child{font-size:14px;padding-right:58px}td:nth-child(3){position:absolute;right:12px;top:12px}td:nth-child(4){margin-top:4px}td:nth-child(5){font-size:15px;font-weight:800;margin-top:5px}td:nth-child(6){color:var(--muted)}td:nth-child(6):before{content:'Account balance: '}td:last-child{position:absolute;right:12px;bottom:8px}.ruleItem{grid-template-columns:1fr auto}.ruleItem .del{grid-column:2;grid-row:1/3}.footerActions{display:grid;grid-template-columns:1fr 1fr}.secondary,.dangerBtn{padding:12px 8px}.toast{left:15px;right:15px;bottom:15px;text-align:center}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="side"><div class="brand"><span class="logo">PB</span>Pocket Balance</div><nav><a href="#">⌂ Overview</a><a href="#ledger">↕ Transactions</a><a href="#recurring">⟳ Recurring</a></nav></aside>
+    <main>
+      <header><div><p class="eyebrow">Monthly money tracker</p><h1>Know exactly what remains.</h1></div><span class="date" id="today"></span></header>
+      <div class="grid">
+        <section class="card balance">
+          <div class="accountBalances">
+            <div class="accountBalance"><div class="available">Debit available</div><strong class="amount" id="debitBalance">₹0.00</strong></div>
+            <div class="accountBalance creditCard"><div class="available">Credit card available</div><strong class="amount" id="creditBalance">₹0.00</strong></div>
+          </div>
+          <div class="stats">
+            <div><span>Debit expenses</span><b class="green" id="debitSpent">₹0.00</b></div>
+            <div><span>Credit expenses</span><b class="blue" id="creditSpent">₹0.00</b></div>
+            <div><span>Cash-in</span><b class="amber" id="cashIn">₹0.00</b></div>
+            <div><span>Net outflow</span><b class="red" id="netOutflow">₹0.00</b></div>
+          </div>
+        </section>
+        <form class="card form" id="transactionForm">
+          <div class="formhead"><div><p class="eyebrow">Quick entry</p><h2 id="formTitle">Add expense</h2></div></div>
+          <div class="seg flow" aria-label="Transaction flow"><button type="button" data-flow="expense" class="on expense">Expense</button><button type="button" data-flow="cashin">Cash-in</button></div>
+          <div class="seg account" aria-label="Account"><button type="button" data-account="debit" class="on debit">Debit account</button><button type="button" data-account="credit">Credit card</button></div>
+          <label><span id="nameLabel">Expense name</span><input id="name" required placeholder="e.g. Groceries, Petrol"></label>
+          <div class="row"><label>Amount (₹)<input id="amt" required type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></label><label>Date & time<input id="dt" required type="datetime-local"></label></div>
+          <button class="add" id="addButton">Add expense →</button><p class="modeNote" id="modeNote">The amount is deducted from the selected account.</p>
+        </form>
+      </div>
+      <section class="card ledger" id="ledger">
+        <div class="ledgerhead"><div><p class="eyebrow">Activity</p><h2>Transactions</h2></div><input class="search" id="search" placeholder="Search transactions…" aria-label="Search transactions"></div>
+        <div class="opening">
+          <label>Debit opening balance<input id="debitOpening" type="number" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label>Credit-card opening available<input id="creditOpening" type="number" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <p>Expenses reduce and cash-in increases only the selected account balance.</p>
+        </div>
+        <div id="rows"></div>
+      </section>
+      <section class="card recurring" id="recurring">
+        <div><p class="eyebrow">Monthly commitments</p><h2>Recurring mandatory payments</h2></div>
+        <div class="recurringLayout">
+          <form class="ruleForm" id="recurringForm">
+            <label>Payment name<input id="ruleName" required placeholder="e.g. Home loan, Netflix"></label>
+            <div class="row"><label>Amount (₹)<input id="ruleAmount" required type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></label><label>Day every month<input id="ruleDay" required type="number" min="1" max="31" value="1" inputmode="numeric"></label></div>
+            <label style="margin-top:12px">Paid using<select id="ruleAccount"><option value="debit">Debit account</option><option value="credit">Credit card</option></select></label>
+            <button class="add">Save recurring payment →</button>
+            <p class="helper">It is added once when you open the app on or after its due date. For shorter months, day 29–31 becomes the month's last day.</p>
+          </form>
+          <div class="ruleList" id="ruleList"></div>
+        </div>
+      </section>
+      <div class="footerActions"><button class="dangerBtn" id="resetButton">Start fresh month</button><button class="secondary" id="exportButton">Export Excel CSV</button></div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    const INR=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2});
+    const q=s=>document.querySelector(s);const STORAGE='pocket-balance-v3';
+    let data={debitOpening:0,creditOpening:0,transactions:[],recurring:[],recurringRuns:[]};
+    try{
+      const saved=JSON.parse(localStorage.getItem(STORAGE)||localStorage.getItem('pocket-balance-expenses-v2')||'{}');
+      data={...data,...saved};
+      data.transactions=(data.transactions||[]).map(x=>({...x,account:x.account||x.type||'debit',flow:x.flow||'expense'}));
+      data.recurring=Array.isArray(data.recurring)?data.recurring:[];data.recurringRuns=Array.isArray(data.recurringRuns)?data.recurringRuns:[];
+    }catch{}
+    let account='debit',flow='expense',toastTimer;
+    q('#today').textContent=new Intl.DateTimeFormat('en-IN',{dateStyle:'full'}).format(new Date());
+    const localDT=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+    const monthKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    const dueDate=(rule,base)=>new Date(base.getFullYear(),base.getMonth()+1,0,9,0,0,0).getDate()<+rule.day?new Date(base.getFullYear(),base.getMonth()+1,0,9,0,0,0):new Date(base.getFullYear(),base.getMonth(),+rule.day,9,0,0,0);
+    const runKey=(rule,base)=>rule.id+':'+monthKey(base);
+    q('#dt').value=localDT();q('#debitOpening').value=data.debitOpening||'';q('#creditOpening').value=data.creditOpening||'';
+    function save(){localStorage.setItem(STORAGE,JSON.stringify(data))}
+    function showToast(message){q('#toast').textContent=message;q('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>q('#toast').classList.remove('show'),2600)}
+    function summary(){let debitBalance=+data.debitOpening,creditBalance=+data.creditOpening,debitSpent=0,creditSpent=0,cashIn=0,totalExpense=0;for(const x of data.transactions){const amount=+x.amount;if(x.flow==='cashin'){cashIn+=amount;if(x.account==='credit')creditBalance+=amount;else debitBalance+=amount}else{totalExpense+=amount;if(x.account==='credit'){creditSpent+=amount;creditBalance-=amount}else{debitSpent+=amount;debitBalance-=amount}}}return{debitBalance,creditBalance,debitSpent,creditSpent,cashIn,totalExpense,netOutflow:totalExpense-cashIn}}
+    function ledger(){const running={debit:+data.debitOpening,credit:+data.creditOpening};return [...data.transactions].sort((a,b)=>new Date(a.date)-new Date(b.date)).map(x=>{running[x.account]+=x.flow==='cashin'?+x.amount:-x.amount;return{...x,closing:running[x.account]}}).reverse()}
+    function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    function applyDueRecurring(now=new Date()){let added=0;for(const rule of data.recurring){const due=dueDate(rule,now),key=runKey(rule,now);if(now>=due&&!data.recurringRuns.includes(key)){data.transactions.push({id:crypto.randomUUID(),name:rule.name,amount:+rule.amount,account:rule.account,flow:'expense',date:due.toISOString(),recurringId:rule.id});data.recurringRuns.push(key);added++}}if(added)save();return added}
+    function nextDue(rule){const now=new Date(),thisDue=dueDate(rule,now),done=data.recurringRuns.includes(runKey(rule,now));if(thisDue>=now&&!done)return thisDue;const next=new Date(now.getFullYear(),now.getMonth()+1,1);return dueDate(rule,next)}
+    function renderRules(){q('#ruleList').innerHTML=data.recurring.length?data.recurring.map(rule=>'<div class="ruleItem"><div><h3>'+esc(rule.name)+'</h3><div class="ruleMeta">'+(rule.account==='credit'?'Credit card':'Debit account')+' · Every month on day '+rule.day+' · Next '+new Intl.DateTimeFormat('en-IN',{dateStyle:'medium'}).format(nextDue(rule))+'</div></div><div class="ruleAmount">'+INR.format(rule.amount)+'</div><button class="del" data-rule-del="'+rule.id+'" aria-label="Delete recurring '+esc(rule.name)+'">×</button></div>').join(''):'<div class="ruleEmpty">No recurring payments yet.<br>Add rent, EMIs, subscriptions or other fixed commitments.</div>'}
+    function render(){
+      const s=summary();q('#debitBalance').textContent=INR.format(s.debitBalance);q('#creditBalance').textContent=INR.format(s.creditBalance);q('#debitBalance').classList.toggle('neg',s.debitBalance<0);q('#creditBalance').classList.toggle('neg',s.creditBalance<0);q('#debitSpent').textContent=INR.format(s.debitSpent);q('#creditSpent').textContent=INR.format(s.creditSpent);q('#cashIn').textContent=INR.format(s.cashIn);q('#netOutflow').textContent=INR.format(s.netOutflow);
+      const term=q('#search').value.toLowerCase(),rows=ledger().filter(x=>x.name.toLowerCase().includes(term));
+      q('#rows').innerHTML=rows.length?'<div class="tablewrap"><table><thead><tr><th>Description</th><th>Date & time</th><th>Flow</th><th>Account</th><th>Amount</th><th>Closing balance</th><th></th></tr></thead><tbody>'+rows.map(x=>'<tr><td><b>'+esc(x.name)+'</b>'+(x.recurringId?'<div class="ruleMeta">Recurring</div>':'')+'</td><td>'+new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short'}).format(new Date(x.date))+'</td><td><span class="pill '+x.flow+'">'+(x.flow==='cashin'?'Cash-in':'Expense')+'</span></td><td><span class="pill '+x.account+'">'+(x.account==='credit'?'Credit card':'Debit')+'</span></td><td class="'+(x.flow==='cashin'?'green':'red')+'">'+(x.flow==='cashin'?'+ ':'− ')+INR.format(x.amount)+'</td><td><b>'+INR.format(x.closing)+'</b></td><td><button class="del" data-del="'+x.id+'" aria-label="Delete '+esc(x.name)+'">×</button></td></tr>').join('')+'</tbody></table></div>':'<div class="empty"><b>Your monthly ledger is ready</b>Add an expense, cash-in, or recurring payment to begin.</div>';
+      renderRules();save();
+    }
+    function updateForm(){const cash=flow==='cashin';q('#formTitle').textContent=cash?'Add cash-in':'Add expense';q('#nameLabel').textContent=cash?'Cash-in source / description':'Expense name';q('#name').placeholder=cash?'e.g. Salary, Refund, Card payment':'e.g. Groceries, Petrol';q('#addButton').textContent=cash?'Add cash-in →':'Add expense →';q('#modeNote').textContent=cash?'The amount increases the selected account availability.':'The amount is deducted from the selected account.'}
+    function csvCell(value){let text=String(value??'');if(/^[=+\-@]/.test(text))text="'"+text;return'"'+text.replace(/"/g,'""')+'"'}
+    function exportCsv(){const items=ledger().reverse(),lines=[['Pocket Balance export'],['Exported',new Date().toLocaleString('en-IN')],['Debit opening balance',data.debitOpening],['Credit-card opening available',data.creditOpening],[],['Date','Time','Description','Flow','Account','Amount (INR)','Closing balance (INR)','Recurring']];for(const x of items){const d=new Date(x.date);lines.push([d.toLocaleDateString('en-IN'),d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),x.name,x.flow==='cashin'?'Cash-in':'Expense',x.account==='credit'?'Credit card':'Debit',x.flow==='cashin'?+x.amount:-x.amount,x.closing,x.recurringId?'Yes':'No'])}const csv='\uFEFF'+lines.map(row=>row.map(csvCell).join(',')).join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pocket-balance-'+monthKey(new Date())+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('Excel-compatible CSV exported')}
+    function resetMonth(){if(!confirm('Start a fresh month? Current closing balances will become the new opening balances. Transactions will be cleared, while recurring payment rules will be kept. Export first if you need the history.'))return;const s=summary(),now=new Date();data.debitOpening=s.debitBalance;data.creditOpening=s.creditBalance;data.transactions=[];for(const rule of data.recurring){if(now>=dueDate(rule,now)){const key=runKey(rule,now);if(!data.recurringRuns.includes(key))data.recurringRuns.push(key)}}q('#debitOpening').value=data.debitOpening;q('#creditOpening').value=data.creditOpening;save();render();showToast('Fresh month started; balances carried forward')}
+    document.querySelectorAll('[data-flow]').forEach(b=>b.onclick=()=>{flow=b.dataset.flow;document.querySelectorAll('[data-flow]').forEach(x=>x.className=x.dataset.flow===flow?'on '+flow:'');updateForm()});
+    document.querySelectorAll('[data-account]').forEach(b=>b.onclick=()=>{account=b.dataset.account;document.querySelectorAll('[data-account]').forEach(x=>x.className=x.dataset.account===account?'on '+account:'')});
+    q('#debitOpening').oninput=e=>{data.debitOpening=+e.target.value||0;render()};q('#creditOpening').oninput=e=>{data.creditOpening=+e.target.value||0;render()};q('#search').oninput=render;
+    q('#transactionForm').onsubmit=e=>{e.preventDefault();data.transactions.push({id:crypto.randomUUID(),name:q('#name').value.trim(),amount:+q('#amt').value,account,flow,date:new Date(q('#dt').value).toISOString()});q('#name').value='';q('#amt').value='';q('#dt').value=localDT();render();showToast(flow==='cashin'?'Cash-in added':'Expense added')};
+    q('#recurringForm').onsubmit=e=>{e.preventDefault();const rule={id:crypto.randomUUID(),name:q('#ruleName').value.trim(),amount:+q('#ruleAmount').value,day:Math.min(31,Math.max(1,+q('#ruleDay').value)),account:q('#ruleAccount').value};data.recurring.push(rule);q('#ruleName').value='';q('#ruleAmount').value='';q('#ruleDay').value='1';const added=applyDueRecurring();render();showToast(added?'Recurring payment saved and current due added':'Recurring payment saved')};
+    q('#rows').onclick=e=>{const id=e.target.dataset.del;if(id){data.transactions=data.transactions.filter(x=>x.id!==id);render();showToast('Transaction deleted')}};
+    q('#ruleList').onclick=e=>{const id=e.target.dataset.ruleDel;if(id){data.recurring=data.recurring.filter(x=>x.id!==id);render();showToast('Recurring rule deleted')}};
+    q('#exportButton').onclick=exportCsv;q('#resetButton').onclick=resetMonth;
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const added=applyDueRecurring();if(added){render();showToast(added+' recurring payment'+(added>1?'s':'')+' added')}}});
+    if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});const dueAdded=applyDueRecurring();updateForm();render();if(dueAdded)setTimeout(()=>showToast(dueAdded+' due recurring payment'+(dueAdded>1?'s':'')+' added'),300);
+  </script>
+</body></html>`;
+
+const icon=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#087a50"/><rect x="112" y="142" width="288" height="228" rx="52" fill="#e5f6ed"/><path d="M112 206h288" stroke="#087a50" stroke-width="28"/><circle cx="342" cy="288" r="22" fill="#087a50"/><text x="160" y="320" font-family="Arial,sans-serif" font-size="112" font-weight="700" fill="#087a50">₹</text></svg>`;
+const serviceWorker=`const C='pocket-balance-v3';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/manifest.webmanifest','/icon.svg']))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==C).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})`;
+
+export default {fetch(request){
+  const url=new URL(request.url);
+  if(url.pathname==='/manifest.webmanifest')return new Response(JSON.stringify({name:'Pocket Balance',short_name:'Balance',description:'Debit and credit-card expense, cash-in and recurring payment tracker',start_url:'/',display:'standalone',background_color:'#fbfaf6',theme_color:'#087a50',icons:[{src:'/icon.svg',sizes:'any',type:'image/svg+xml',purpose:'any maskable'}]}),{headers:{'content-type':'application/manifest+json'}});
+  if(url.pathname==='/icon.svg')return new Response(icon,{headers:{'content-type':'image/svg+xml','cache-control':'public,max-age=86400'}});
+  if(url.pathname==='/sw.js')return new Response(serviceWorker,{headers:{'content-type':'application/javascript','service-worker-allowed':'/'}});
+  return new Response(page,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-cache'}});
+}};
